@@ -1,0 +1,32 @@
+package com.airbus.acm.prodectservice.scheduler;
+
+import java.util.List;
+
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+import com.airbus.acm.prodectservice.order.model.FailureRecord;
+import com.airbus.acm.prodectservice.order.repository.FailureRecordRepository;
+
+@Component
+public class RetryScheduler {
+
+	FailureRecordRepository failureRecordRepository;
+
+	@Scheduled(fixedRate = 10000)
+	public void retryFailedRecord() {
+		List<FailureRecord> failureRecords = failureRecordRepository.findAllByStatus();
+
+		failureRecords.forEach(failedRecord -> {
+
+			buildConsumerRecord(failedRecord);
+		});
+	}
+
+	private void buildConsumerRecord(FailureRecord failedRecord) {
+
+		return new ConsumerRecord<>(failedRecord.getTopic(), failedRecord.getPartition(),
+				failedRecord.getOffset_value(), failedRecord.getKey(), failedRecord.getErrorRecord());
+	}
+}

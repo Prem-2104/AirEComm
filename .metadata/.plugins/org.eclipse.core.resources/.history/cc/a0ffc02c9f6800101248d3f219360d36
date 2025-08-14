@@ -1,0 +1,8 @@
+package com.airbus.acm.prodectservice.scheduler;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class RetryScheduler {
+
+}

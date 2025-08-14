@@ -1,0 +1,102 @@
+package com.airbus.acm.prodectservice.intg;
+
+//import static org.hamcrest.CoreMatchers.isA;
+import static org.mockito.ArgumentMatchers.isA;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
+import org.springframework.kafka.test.utils.ContainerTestUtils;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+
+import com.airbus.acm.prodectservice.PaymentService;
+import com.airbus.acm.prodectservice.consumer.ProductServiceKafkaConsumerManualOffset;
+import com.fasterxml.jackson.core.JsonProcessingException;
+
+import lombok.extern.slf4j.Slf4j;
+
+@SpringBootTest
+
+@EmbeddedKafka(topics = "Order-Events")
+@TestPropertySource(properties = { "spring.kafka.producer.bootstrap-servers=${spring.embedded.kafka.brokers}",
+		"spring.kafka.consumer.bootstrap-servers=${spring.embedded.kafka.brokers}" })
+@Slf4j
+public class OrderEventConsumerIntegrationTest {
+
+	@Autowired
+	EmbeddedKafkaBroker embeddedKafkaBroker;
+
+	@Autowired
+	KafkaTemplate<Integer, String> kafkaTemplate;
+
+	@Autowired
+	KafkaListenerEndpointRegistry endpointRegistry;
+
+	@MockitoSpyBean
+	PaymentService paymentServiceSpy;
+
+	@MockitoSpyBean
+	ProductServiceKafkaConsumerManualOffset consumerSpy;
+
+	@BeforeEach
+	void setup() {
+		// tell consumer container, to wait for all the partitions are assigned. so that
+		// , will not have prob in reading msg.
+
+		endpointRegistry.getListenerContainers().forEach(container -> {
+			ContainerTestUtils.waitForAssignment(container, embeddedKafkaBroker.getPartitionsPerTopic());
+		});
+	}
+
+	@Test
+	void publishOrderEvent() throws InterruptedException, ExecutionException, JsonProcessingException {
+
+		// given
+		
+//		String componentName;
+//		String componentType;
+//		String module;
+//		String units;
+//		String description;
+
+		String orderJson = "{\"orderEventType\" : \"CREATE\", \"timestamp\" : \"12:12:12\" , \"component\" :  { \"componentName\": \"NewTestComponnent\","
+				+ "\"componentType\" :\"lowerComponent\", \"module\": \" Test MOdule\","
+				+ "\"units\": \"quaunity\",\"description\":\"usage componennt\"} }";
+		String orderEventJson = "{ \r\n"
+				+ "   \"componentDTO\" : { \"componentName\": \"NewTestComponnent\",\"componentType\" :\"lowerComponent\", \"module\": \" Test MOdule\"\r\n"
+				+ "                    ,\"units\": \"quaunity\",\"description\":\"usage componennt\"},\r\n"
+				+ "    \"orderType\" : \"CREATE\"\r\n" + "}";
+
+		kafkaTemplate.sendDefault(orderEventJson).get();
+
+		// when
+
+		// consumer will run on different thread, hence, we need to make a wait here to
+		// process.
+		// block current thread for given ms.
+
+		CountDownLatch latch = new CountDownLatch(1);
+		latch.await(3000, TimeUnit.MILLISECONDS);
+
+		// then
+
+		verify(consumerSpy, times(1)).onMessage(isA(ConsumerRecord.class), isA(Acknowledgment.class));
+		verify(paymentServiceSpy, times(1)).processOrder(isA(ConsumerRecord.class));
+		log.info("Test, Verify finished");
+	}
+
+}

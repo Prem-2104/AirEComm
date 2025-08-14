@@ -1,0 +1,5 @@
+package com.airbus.acm.prodectservice.consumer;
+
+public class RetryConsumer {
+
+}

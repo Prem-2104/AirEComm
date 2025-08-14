@@ -1,0 +1,15 @@
+package com.airbus.acm.prodectservice.order.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.airbus.acm.prodectservice.order.repository.FailureRecordRepository;
+
+@Service
+public class FailureRecordServiceImpl {
+
+	@Autowired
+	FailureRecordRepository failureRecordRepository;
+	
+	
+}

@@ -1,0 +1,5 @@
+package com.airbus.acm.prodectservice.order.model;
+
+public class FailureRecord {
+
+}

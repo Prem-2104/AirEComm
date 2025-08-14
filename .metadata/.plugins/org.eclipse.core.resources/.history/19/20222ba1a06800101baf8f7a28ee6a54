@@ -1,0 +1,13 @@
+package com.airbus.acm.prodectservice.scheduler;
+
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+@Component
+public class RetryScheduler {
+
+	@Scheduled(fixedRate = 10000)
+	public void retryFailedRecord() {
+
+	}
+}

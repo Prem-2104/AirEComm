@@ -1,0 +1,14 @@
+package com.airbus.acm.prodectservice.config;
+@Configuration
+public class KafkaRetryTopicConfig {
+
+    @Bean
+    public RetryTopicConfiguration retryTopicConfiguration(RetryTopicConfigurationBuilder builder) {
+        return builder
+                .maxAttempts(3)
+                .fixedBackOff(2000) // 2 seconds
+                .retryTopicSuffix(".RETRY")
+                .dltTopicSuffix(".DLT")
+                .create("order-events");
+    }
+}

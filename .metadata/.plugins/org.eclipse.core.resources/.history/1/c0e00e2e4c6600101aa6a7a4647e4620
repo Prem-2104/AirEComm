@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: com.airbus.acm.prodectservice
+  kafka:
+   template:
+     default-topic: Order-Events
+   consumer:
+      bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+      key-deserializer: org.apache.kafka.common.serialization.IntegerDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      group-id: Order-Event-Group
+   producer:
+      bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+      key-serializer: org.apache.kafka.common.serialization.IntegerSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  jpa:
+    properties:
+      hibernate:
+       dialect: org.hibernate.dialect.PostgreSQLDialect
+      data:
+       jdbc:
+       dialect: postgresql
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    url: jdbc:postgresql://localhost:5432/postgres
+    password: mysecretpassword
+
+  topics:
+		retry: 'Order-Events.RETRY'
+		dlt: 'Order-Events.DLT'
+#jpa:
+#hibernate:
+#ddl-auto: update
+#show-sql: true
+#properties:
+#hibernate:
+#dialect: org.hibernate.dialect.PostgreSQLDialect
+#data:
+#jdbc:
+#dialect: postgresql	
+#  datasource:
+#    driver-class-name: org.postgresql.Driver
+#    url: jdbc:postgresql://localhost:5432/employees?currentSchema=employees
+#    username: postgres
+#    password: abasds
+
+server:
+  port: 8082
+---
+spring:
+  config:
+    activate:
+      on-profile: nonprod
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092,localhost:9093,localhost:9094
+      key-deserializer: org.apache.kafka.common.serialization.IntegerDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer

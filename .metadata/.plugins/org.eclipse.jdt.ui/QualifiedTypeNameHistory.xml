@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RestController"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.Table"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.Entity"/>
+    <fullyQualifiedTypeName name="com.airbus.acm.orderservice.dto.OrderDTO"/>
+    <fullyQualifiedTypeName name="org.springframework.http.ResponseEntity"/>
+    <fullyQualifiedTypeName name="org.springframework.http.HttpStatus"/>
+    <fullyQualifiedTypeName name="org.springframework.kafka.core.KafkaTemplate"/>
+    <fullyQualifiedTypeName name="org.springframework.kafka.annotation.RetryableTopic"/>
+    <fullyQualifiedTypeName name="org.springframework.kafka.retrytopic.RetryTopicConfigurationBuilder"/>
+    <fullyQualifiedTypeName name="org.apache.kafka.common.TopicPartition"/>
+    <fullyQualifiedTypeName name="org.springframework.kafka.annotation.EnableKafkaRetryTopic"/>
+    <fullyQualifiedTypeName name="org.springframework.kafka.annotation.DltHandler"/>
+    <fullyQualifiedTypeName name="org.springframework.kafka.listener.ConsumerRecordRecoverer"/>
+    <fullyQualifiedTypeName name="org.springframework.dao.RecoverableDataAccessException"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.Id"/>
+    <fullyQualifiedTypeName name="jakarta.annotation.Generated"/>
+    <fullyQualifiedTypeName name="jakarta.persistence.GeneratedValue"/>
+    <fullyQualifiedTypeName name="org.springframework.stereotype.Service"/>
+    <fullyQualifiedTypeName name="org.springframework.stereotype.Repository"/>
+    <fullyQualifiedTypeName name="com.airbus.acm.prodectservice.order.repository.FailureRecordRepository"/>
+    <fullyQualifiedTypeName name="org.springframework.beans.factory.annotation.Autowired"/>
+    <fullyQualifiedTypeName name="com.airbus.acm.prodectservice.order.model.FailureRecord"/>
+    <fullyQualifiedTypeName name="com.airbus.acm.prodectservice.order.service.FailureRecordServiceImpl"/>
+    <fullyQualifiedTypeName name="org.apache.kafka.clients.consumer.ConsumerRecord"/>
+    <fullyQualifiedTypeName name="lombok.extern.slf4j.Slf4j"/>
+    <fullyQualifiedTypeName name="org.springframework.scheduling.annotation.EnableScheduling"/>
+    <fullyQualifiedTypeName name="org.springframework.stereotype.Component"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+</qualifiedTypeNameHistroy>

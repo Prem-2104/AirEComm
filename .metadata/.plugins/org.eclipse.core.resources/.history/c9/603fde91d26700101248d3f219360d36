@@ -1,0 +1,26 @@
+package com.airbus.acm.prodectservice.order.model;
+
+import jakarta.annotation.Generated;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "FailureRecord")
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class FailureRecord {
+
+	@Id
+	@GeneratedValue
+	Integer id;
+
+}

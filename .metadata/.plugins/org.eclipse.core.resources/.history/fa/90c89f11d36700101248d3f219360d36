@@ -1,0 +1,7 @@
+package com.airbus.acm.prodectservice.order.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public class FailureRecordRepository implements JpaRepository<T, ID> {
+
+}
